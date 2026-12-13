@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Items>
+  <Item name="" identifier="programmablecontroller" category="Machine,Electrical" tags="smallitem" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" grabwhenselected="true">
+    <Sprite texture="Content/Items/Electricity/signalcomp.png" sourcerect="192,258,64,64" depth="0.8" origin="0.5,0.5" />
+    <Body width="51" height="51" density="30" />
+    <Deconstruct time="10">
+      <Item identifier="plastic" />
+      <Item identifier="copper" />
+      <Item identifier="tin" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredSkill identifier="electrical" level="35" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="copper" amount="4" />
+      <RequiredItem identifier="tin" amount="4" />
+    </Fabricate>
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.4,0.5" minsize="400,350" maxsize="960,840" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <input name="signal_in1" displayname="connection.signalinx~[num]=1" />
+      <input name="signal_in2" displayname="connection.signalinx~[num]=2" />
+      <input name="signal_in3" displayname="connection.signalinx~[num]=3" />
+      <input name="signal_in4" displayname="connection.signalinx~[num]=4" />
+      <input name="signal_in5" displayname="connection.signalinx~[num]=5" />
+      <input name="signal_in6" displayname="connection.signalinx~[num]=6" />
+      <input name="signal_in7" displayname="connection.signalinx~[num]=7" />
+      <input name="signal_in8" displayname="connection.signalinx~[num]=8" />
+      <output name="signal_out1" displayname="connection.signaloutx~[num]=1" />
+      <output name="signal_out2" displayname="connection.signaloutx~[num]=2" />
+      <output name="signal_out3" displayname="connection.signaloutx~[num]=3" />
+      <output name="signal_out4" displayname="connection.signaloutx~[num]=4" />
+      <output name="signal_out5" displayname="connection.signaloutx~[num]=5" />
+      <output name="signal_out6" displayname="connection.signaloutx~[num]=6" />
+      <output name="signal_out7" displayname="connection.signaloutx~[num]=7" />
+      <output name="signal_out8" displayname="connection.signaloutx~[num]=8" />
+      <input name="bus_in" displayname="connection.plc_bus_in" />
+      <output name="bus_out" displayname="connection.plc_bus_out" />
+    </ConnectionPanel>
+    <PLCComponent canbeselected="true" Program="// 示例：输入 1 放大两倍送到输出 1&#10;out1 = in1 * 2;">
+      <GuiFrame relativesize="0.62,0.72" minsize="900,580" maxsize="1400,980" anchor="Center" style="ItemUI" />
+    </PLCComponent>
+  </Item>
+  <Item name="" identifier="firecontrolradar" category="Machine,Electrical" tags="smallitem" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" grabwhenselected="true">
+    <Sprite texture="Content/Items/Command/CommandDevices.png" sourcerect="0,0,384,212" depth="0.8" origin="0.5,0.5" />
+    <Body width="51" height="51" density="30" />
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredSkill identifier="electrical" level="40" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="copper" amount="4" />
+      <RequiredItem identifier="tin" amount="4" />
+      <RequiredItem identifier="fpgacircuit" amount="1" />
+    </Fabricate>
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.3,0.4" minsize="380,340" maxsize="600,500" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <input name="enable_in" displayname="connection.radar_enable" />
+      <output name="angle_out" displayname="connection.radar_angle" />
+      <output name="distance_out" displayname="connection.radar_distance" />
+      <output name="x_out" displayname="connection.radar_x" />
+      <output name="y_out" displayname="connection.radar_y" />
+      <output name="count_out" displayname="connection.radar_count" />
+      <output name="detected" displayname="connection.radar_detected" />
+      <output name="name_out" displayname="connection.radar_name" />
+      <output name="aim_count" displayname="connection.radar_aimcount" />
+      <output name="aim_angle" displayname="connection.radar_aimangle" />
+      <output name="blacklist_out" displayname="connection.radar_blacklist" />
+      <output name="blacklist_name_out" displayname="connection.radar_blacklist_names" />
+    </ConnectionPanel>
+    <RadarComponent canbeselected="true" Radius="1000" DetectMonsters="true" DetectHumans="false" ScanInterval="0.1" IgnoreSameSub="false" MinAngle="0" MaxAngle="360" KeepTarget="false" InfiniteAmmo="true" InfiniteAmmoFilter="railgun" BlacklistInsideHulls="true" BlacklistOwnSubOnly="false" BlacklistNames="">
+      <GuiFrame relativesize="0.34,0.5" minsize="440,420" maxsize="760,720" anchor="Center" style="ItemUI" />
+    </RadarComponent>
+  </Item>
+</Items>

@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
+  <entityname.programmablecontroller>可编程控制器</entityname.programmablecontroller>
+  <entitydescription.programmablecontroller>8 进 8 出的工业级可编程逻辑控制器，程序用小型指令表编写。</entitydescription.programmablecontroller>
+  <entityname.firecontrolradar>火控雷达</entityname.firecontrolradar>
+  <entitydescription.firecontrolradar>扫描半径 1000 内的目标，输出最近目标的方位角、距离和相对坐标。舱内目标默认进黑名单：炮塔打不到，但核弹范围伤害照样命中。</entitydescription.firecontrolradar>
+  <connection.radar_angle>方位角</connection.radar_angle>
+  <connection.radar_distance>距离</connection.radar_distance>
+  <connection.radar_x>相对 X</connection.radar_x>
+  <connection.radar_y>相对 Y</connection.radar_y>
+  <connection.radar_count>目标数</connection.radar_count>
+  <connection.radar_detected>有目标</connection.radar_detected>
+  <connection.radar_name>目标名</connection.radar_name>
+  <connection.radar_enable>启用</connection.radar_enable>
+  <connection.plc_bus_in>总线 输入</connection.plc_bus_in>
+  <connection.plc_bus_out>总线 输出</connection.plc_bus_out>
+  <connection.radar_aimcount>瞄准数</connection.radar_aimcount>
+  <connection.radar_aimangle>瞄准角</connection.radar_aimangle>
+  <connection.radar_blacklist>黑名单数</connection.radar_blacklist>
+  <connection.radar_blacklist_names>黑名单明细</connection.radar_blacklist_names>
+</infotexts>

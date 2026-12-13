@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <entityname.programmablecontroller>Programmable Controller</entityname.programmablecontroller>
+  <entitydescription.programmablecontroller>A rugged 8-in/8-out programmable logic controller. Programs are written in a small instruction list.</entitydescription.programmablecontroller>
+  <entityname.firecontrolradar>Fire Control Radar</entityname.firecontrolradar>
+  <entitydescription.firecontrolradar>Scans a 1000-unit radius and outputs the nearest target's bearing, distance and relative position. Targets inside a submarine hull are blacklisted by default: turrets cannot hit them, but AoE warheads still do.</entitydescription.firecontrolradar>
+  <connection.radar_angle>Bearing</connection.radar_angle>
+  <connection.radar_distance>Distance</connection.radar_distance>
+  <connection.radar_x>Rel X</connection.radar_x>
+  <connection.radar_y>Rel Y</connection.radar_y>
+  <connection.radar_count>Contacts</connection.radar_count>
+  <connection.radar_detected>Detected</connection.radar_detected>
+  <connection.radar_name>Target</connection.radar_name>
+  <connection.radar_enable>Enable</connection.radar_enable>
+  <connection.plc_bus_in>Bus in</connection.plc_bus_in>
+  <connection.plc_bus_out>Bus out</connection.plc_bus_out>
+  <connection.radar_aimcount>Turrets aimed</connection.radar_aimcount>
+  <connection.radar_aimangle>Aim angle</connection.radar_aimangle>
+  <connection.radar_blacklist>Blacklisted</connection.radar_blacklist>
+  <connection.radar_blacklist_names>Blacklist entries</connection.radar_blacklist_names>
+</infotexts>

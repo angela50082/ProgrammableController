@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PluginInfo notsyncedinmultiplayer="false">
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/net8.0/ProgrammableController.dll" platforms="Windows" targets="Any" />
+</PluginInfo>

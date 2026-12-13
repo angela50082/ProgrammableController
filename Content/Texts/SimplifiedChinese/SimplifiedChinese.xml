@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
+  <entityname.programmablecontroller>可编程控制器</entityname.programmablecontroller>
+  <entitydescription.programmablecontroller>8 进 8 出的工业级可编程逻辑控制器，程序用小型指令表编写。</entitydescription.programmablecontroller>
+  <entityname.firecontrolradar>火控雷达</entityname.firecontrolradar>
+  <entitydescription.firecontrolradar>扫描半径 1000 内的目标，输出最近目标的方位角、距离和相对坐标。舱内目标默认进黑名单：炮塔打不到，但核弹范围伤害照样命中。</entitydescription.firecontrolradar>
+  <entityname.waypointmap>航点地图</entityname.waypointmap>
+  <entitydescription.waypointmap>保存一串航点，输出当前航点的坐标。</entitydescription.waypointmap>
+  <entityname.obstaclesonar>避障声纳</entityname.obstaclesonar>
+  <entitydescription.obstaclesonar>沿指定角度发射射线，输出到地形的距离。</entitydescription.obstaclesonar>
+  <entityname.positionsensor>定位器</entityname.positionsensor>
+  <entitydescription.positionsensor>输出所在潜艇的世界坐标和朝向，不需要导航终端。</entitydescription.positionsensor>
+
+  <connection.radar_angle>方位角</connection.radar_angle>
+  <connection.radar_distance>距离</connection.radar_distance>
+  <connection.radar_x>相对 X</connection.radar_x>
+  <connection.radar_y>相对 Y</connection.radar_y>
+  <connection.radar_count>目标数</connection.radar_count>
+  <connection.radar_detected>有目标</connection.radar_detected>
+  <connection.radar_name>目标名</connection.radar_name>
+  <connection.radar_enable>启用</connection.radar_enable>
+  <connection.sonar_angle>扫描角</connection.sonar_angle>
+  <connection.sonar_enable>启用</connection.sonar_enable>
+  <connection.sonar_distance>距离</connection.sonar_distance>
+  <connection.sonar_hit>命中</connection.sonar_hit>
+  <connection.sonar_x>命中 X</connection.sonar_x>
+  <connection.sonar_y>命中 Y</connection.sonar_y>
+  <connection.map_next>下一个</connection.map_next>
+  <connection.map_reset>复位</connection.map_reset>
+  <connection.map_x>航点 X</connection.map_x>
+  <connection.map_y>航点 Y</connection.map_y>
+  <connection.map_index>序号</connection.map_index>
+  <connection.map_count>总数</connection.map_count>
+  <connection.plc_bus_in>总线 输入</connection.plc_bus_in>
+  <connection.plc_bus_out>总线 输出</connection.plc_bus_out>
+  <connection.pos_x>位置 X</connection.pos_x>
+  <connection.pos_y>位置 Y</connection.pos_y>
+  <connection.radar_aimcount>瞄准数</connection.radar_aimcount>
+  <connection.radar_aimangle>瞄准角</connection.radar_aimangle>
+  <connection.radar_blacklist>黑名单数</connection.radar_blacklist>
+  <connection.radar_blacklist_names>黑名单明细</connection.radar_blacklist_names>
+</infotexts>

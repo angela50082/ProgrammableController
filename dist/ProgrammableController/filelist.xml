@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Programmable Controller (Release)" corepackage="false" modversion="0.2.0" gameversion="1.15.38.1">
+  <PluginInfo file="%ModDir%/Content/PluginInfo.xml" />
+  <Item file="%ModDir%/Content/PLC.xml" />
+  <Text file="%ModDir%/Content/Texts/English/English.xml" />
+  <Text file="%ModDir%/Content/Texts/SimplifiedChinese/SimplifiedChinese.xml" />
+</contentpackage>

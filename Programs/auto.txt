@@ -1,0 +1,50 @@
+// 自动导航：定位器 + 航点地图 + 避障声呐
+// 输入1/2 = 定位器 X/Y（Y 为向下为正的深度）
+// 输入3/4 = 航点地图 X/Y（同一坐标系）
+// 输入5   = 避障声呐距离
+// 输入6   = 航点地图 count_out（必须接；count=0 时停止，否则会朝 0,0 开）
+// 输出1   = 避障声呐扫描角（世界坐标 Y 向上，所以用 -scan）
+// 输出2/3 = 矢量推进 PLC 的 X/Y 速度分量
+// 输出4   = 航点地图 next_in
+
+x = in1; y = in2;
+tx = in3; ty = in4;
+obst = in5;
+count = in6;
+
+if (count > 0) {
+    dx = tx - x;
+    dy = ty - y;
+    dist = sqrt(dx*dx + dy*dy);
+
+    // 到点后推进航点。30 米内不再给速度，避免在航点上打转。
+    cd = cd - 0.0167;
+    if (cd < 0) { cd = 0; }
+    out4 = 0;
+    if (dist < 30 && cd <= 0) { out4 = 1; cd = 1.5; }
+
+    // 目标方位：深度坐标 0=右，90=下
+    scan = atan2(dy, dx);
+
+    // 避障：声呐始终看目标方向（scan），转向用独立的 move 角，
+    // 并保持 0.8 秒。否则一转开声呐就丢失障碍，会来回摆动。
+    avoid = avoid - 0.0167;
+    if (avoid < 0) { avoid = 0; }
+    if (obst < 250 && dist > 150) { avoid = 0.8; }
+
+    move = scan;
+    if (avoid > 0) { move = move + 35; }
+
+    speed = clamp(dist * 0.4, 15, 100);
+    if (dist < 25) { speed = 0; }
+    if (obst < 250) { speed = speed * clamp(obst / 250, 0.2, 1); }
+
+    out1 = -scan;                 // 声呐世界角：Y 向上，和深度角相反
+    out2 = cos(move) * speed;
+    out3 = sin(move) * speed;
+} else {
+    out1 = 0;
+    out2 = 0;
+    out3 = 0;
+    out4 = 0;
+}

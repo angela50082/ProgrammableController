@@ -1,0 +1,14 @@
+# 构建产物
+Source/bin/
+Source/obj/
+_buildcheck/
+Windows/net8.0/
+dist/**/Windows/
+dist/_build/
+
+# 本地/调试产物
+aim_debug.txt
+optimal4.txt
+optimal4_hl.txt
+*.user
+.vs/

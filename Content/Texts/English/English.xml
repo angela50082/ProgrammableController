@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <entityname.programmablecontroller>Programmable Controller</entityname.programmablecontroller>
+  <entitydescription.programmablecontroller>A rugged 8-in/8-out programmable logic controller. Programs are written in a small instruction list.</entitydescription.programmablecontroller>
+  <entityname.firecontrolradar>Fire Control Radar</entityname.firecontrolradar>
+  <entitydescription.firecontrolradar>Scans a 1000-unit radius and outputs the nearest target's bearing, distance and relative position. Targets inside a submarine hull are blacklisted by default: turrets cannot hit them, but AoE warheads still do.</entitydescription.firecontrolradar>
+  <entityname.waypointmap>Waypoint Map</entityname.waypointmap>
+  <entitydescription.waypointmap>Stores a list of waypoints and outputs the current one.</entitydescription.waypointmap>
+  <entityname.obstaclesonar>Obstacle Sonar</entityname.obstaclesonar>
+  <entitydescription.obstaclesonar>Fires a ray along the given angle and outputs the distance to terrain.</entitydescription.obstaclesonar>
+  <entityname.positionsensor>Position Sensor</entityname.positionsensor>
+  <entitydescription.positionsensor>Outputs the submarine's world position and heading.</entitydescription.positionsensor>
+
+  <connection.radar_angle>Bearing</connection.radar_angle>
+  <connection.radar_distance>Distance</connection.radar_distance>
+  <connection.radar_x>Rel X</connection.radar_x>
+  <connection.radar_y>Rel Y</connection.radar_y>
+  <connection.radar_count>Contacts</connection.radar_count>
+  <connection.radar_detected>Detected</connection.radar_detected>
+  <connection.radar_name>Target</connection.radar_name>
+  <connection.radar_enable>Enable</connection.radar_enable>
+  <connection.sonar_angle>Scan angle</connection.sonar_angle>
+  <connection.sonar_enable>Enable</connection.sonar_enable>
+  <connection.sonar_distance>Distance</connection.sonar_distance>
+  <connection.sonar_hit>Hit</connection.sonar_hit>
+  <connection.sonar_x>Hit X</connection.sonar_x>
+  <connection.sonar_y>Hit Y</connection.sonar_y>
+  <connection.map_next>Next</connection.map_next>
+  <connection.map_reset>Reset</connection.map_reset>
+  <connection.map_x>Waypoint X</connection.map_x>
+  <connection.map_y>Waypoint Y</connection.map_y>
+  <connection.map_index>Index</connection.map_index>
+  <connection.map_count>Count</connection.map_count>
+  <connection.plc_bus_in>Bus in</connection.plc_bus_in>
+  <connection.plc_bus_out>Bus out</connection.plc_bus_out>
+  <connection.pos_x>Position X</connection.pos_x>
+  <connection.pos_y>Position Y</connection.pos_y>
+  <connection.radar_aimcount>Turrets aimed</connection.radar_aimcount>
+  <connection.radar_aimangle>Aim angle</connection.radar_aimangle>
+  <connection.radar_blacklist>Blacklisted</connection.radar_blacklist>
+  <connection.radar_blacklist_names>Blacklist entries</connection.radar_blacklist_names>
+</infotexts>

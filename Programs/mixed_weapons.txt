@@ -1,0 +1,50 @@
+a = in1;
+if (a < 0) { a = a + 360; }
+d = in2;
+mode = in3;
+// 输入4持续高电平 = 武器总禁止
+hold = in4 >= 0.5;
+
+railMode = mode < 0.5;
+
+r1 = a >= 341.5  || a <= 145.96;
+r2 = a >= 180    || a <= 19.04;
+r3 = a >= 158.37 || a <= 1.0;
+r4 = a >= 20.14  && a <= 182.76;
+
+c1 = a >= 300.57 || a <= 155.92;
+c2 = a >= 179.76 || a <= 22.23;
+c3 = a >= 155.57 && a <= 345.17;
+c4 = a >= 0.73   && a <= 193.91;
+c5 = a >= 86.77  && a <= 356.61;
+
+// 炮塔角度：0=右，90=下，180=左，270=上
+// 上半区（180-360）用上面的鱼雷输出，下半区（0-180）用下面的
+tTop = a > 180;
+tBot = a <= 180;
+
+// 轨道炮 / 电磁炮：持续输出 1（保持），射速由炮塔 reload/充能决定。
+fireR = d && railMode && !hold;
+fireC = d && !railMode && !hold;
+
+// 鱼雷：脉冲 + 1 秒冷却。
+cdT = cdT - 0.0167;
+if (cdT < 0) { cdT = 0; }
+fireT = d && cdT <= 0 && !hold;
+
+out1 = 0; out2 = 0; out3 = 0; out4 = 0;
+out5 = 0; out6 = 0; out7 = 0;
+
+if (fireR) {
+  out1 = r1; out2 = r2; out3 = r3; out4 = r4;
+}
+
+if (fireC) {
+  out1 = c1; out2 = c2; out3 = c3; out4 = c4; out5 = c5;
+}
+
+if (fireT) {
+  if (tTop) { out6 = 1; }
+  if (tBot) { out7 = 1; }
+  if (tTop || tBot) { cdT = 1.0; }
+}
