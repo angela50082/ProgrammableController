@@ -11,7 +11,7 @@ Barotrauma 1.15 的 PLC + 火控雷达 mod。
 
 ## 安装
 
-1. 订阅创意工坊条目，或在 Mods 里启用本 mod。
+1. 创意工坊：[可编程控制器 (Programmable Controller)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855612903)，订阅后在 Mods 里启用。
 2. 首次加载含 C# 程序集的 mod 时，游戏会询问是否允许运行，选择允许。
 
 ## 快速开始

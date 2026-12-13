@@ -31,9 +31,9 @@ Barotrauma 1.15 的工业控制 mod：一台 **8 进 8 出 PLC** + 一套 **火�
 ## 安装
 
 ### 创意工坊
-搜索 **可编程控制器 / Programmable Controller** 订阅，在 Mods 里启用。
+[可编程控制器 (Programmable Controller)](https://steamcommunity.com/sharedfiles/filedetails/?id=3855612903)
 
-> 上线后这里会补上创意工坊链接。
+订阅后在 Mods 里启用。
 
 ### 手动
 把 `dist/ProgrammableController` 整个文件夹放到：

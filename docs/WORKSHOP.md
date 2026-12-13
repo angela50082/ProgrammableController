@@ -1,5 +1,11 @@
 # 创意工坊发布说明（维护者）
 
+**已发布**：<https://steamcommunity.com/sharedfiles/filedetails/?id=3855612903>（ID `3855612903`，Visibility=Public）
+
+> `dist/ProgrammableController/filelist.xml` 已带 `steamworkshopid="3855612903"`。`package-release.cmd stage` 会把它一起镜像到 `LocalMods/ProgrammableControllerRelease`；
+> **不要删掉这个属性**，否则游戏会以为是新项目、再建一个创意工坊条目。
+> 以后更新：改 `modversion` → 关游戏 → `package-release.cmd stage` → Publish → Update。
+
 ## 发布前
 
 1. **关掉游戏**（否则 `Windows/net8.0/ProgrammableController.dll` 被占用）。
