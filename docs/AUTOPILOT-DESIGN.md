@@ -102,9 +102,9 @@
 
 | 输出 | 实际含义 |
 |---|---|
-| `velocity_x_out` | 水平目标速度 `TargetVelocity.X`（受 `FlippedX` 翻转），约 -100..100 |
+| `velocity_x_out` | 水平目标 `TargetVelocity.X`（受 `FlippedX` 翻转）；原版引擎把它当**前进/后退油门**（`set_force`），约 -100..100 |
 | `velocity_y_out` | **压载目标**，不是垂直速度：`lerp((neutralBallast*100-50)*2, -100*sign(TargetVelocity.Y), abs(TargetVelocity.Y)/100)` |
-| `current_velocity_x/y` | 当前速度（display×3.6，y 取反） |
+| `current_velocity_x/y` | **世界**速度（display×3.6，y 取反）；和 `velocity_x_out` 不是同一帧 |
 | `current_position_x/y` | 世界 X / 深度 |
 
 所以终端契约拆成“水平速度”和“压载目标”两个量：
@@ -121,7 +121,7 @@
 | 终端 ← 定位器 | `position_x/y` | 模拟 | 世界坐标 | 定位器 |
 | 终端 ← 声纳 | `sonar_*` | — | — | 最近目标/距离/角度（可选） |
 
-**坐标系**：`vx_out` 与导航终端 `velocity_x_out` 同帧（世界 X，受 `FlippedX` 翻转）；提供 `Frame = World | SubLocal` 配置。
+**坐标系**：`vx_out` 与导航终端 `velocity_x_out` 同帧（导航终端的水平目标/油门，受 `FlippedX` 翻转），**不是世界速度向量**；`current_velocity_x/y` 才是世界速度。提供 `Frame = World | SubLocal` 配置。
 **端口映射**：每个终端物品可在编辑器里配置“vx/ballast 输出到 PLC 的哪个输入”；不硬编码 in1/in2。
 
 > **重要**：如果 PLC 的 `in2` 接的是导航终端 `velocity_y_out`，那它是**压载目标**，不能直接当 `vy` 做 `atan2` 矢量分配；请检查当前 `program.txt` 的 in1/in2 实际接线。需要 2D 垂直推力时，应由终端输出独立的 `vy_out`，或 PLC 从深度误差生成。
@@ -393,7 +393,7 @@ Content/
 
 ## 13. 开放问题
 
-1. `vx` 用世界坐标还是船体局部？当前 PLC 程序按哪个坐标系写的？（`velocity_x_out` 是 `TargetVelocity.X`，受 `FlippedX` 翻转；需要确认你的 `program.txt` 期望。）
+1. `vx` 用世界坐标还是船体局部？当前 PLC 程序按哪个坐标系写的？（`velocity_x_out` 是 `TargetVelocity.X`，是导航终端的水平目标/油门，不是世界速度向量；`current_velocity_x` 才是世界速度。需要确认 `program.txt` 期望的帧。）
 2. PLC 的 `in2` 实际接的是什么？如果是导航终端 `velocity_y_out`（压载目标），`optimal4` 把它当 `vy` 会不对；需要确认接线或改成独立 `vy_out`。
 3. 压载：终端直接发 `set_targetlevel`，还是只发 `ballast_out` 让 PLC 映射？（v1 倾向后者，默认 `in3`）
 4. 校准的安全区域/深度/速度阈值，是否要船长确认？
