@@ -107,13 +107,12 @@
 | `current_velocity_x/y` | **世界**速度（display×3.6，y 取反）；和 `velocity_x_out` 不是同一帧 |
 | `current_position_x/y` | 世界 X / 深度 |
 
-所以终端契约拆成“水平速度”和“压载目标”两个量：
+你们的方案：**PLC 自己算准确的中性值，船静止时输出 0；终端只输出指针向量（x,y，模长 ≤100）**。契约因此改成：
 
 | 方向 | 端口 | 类型 | 范围 | 含义 |
 |---|---|---|---|---|
-| 终端 → PLC | `vx_out` | 模拟 | -100..100 | 水平目标速度（同 `velocity_x_out` 语义） |
-| 终端 → PLC | `ballast_out` | 模拟 | -100..100 | 压载目标（同 `velocity_y_out` 语义） |
-| 终端 → PLC | `vy_out`（可选） | 模拟 | -100..100 | 垂直推力/速度指令，仅 PLC 有垂直推进器时用；**不是**导航终端的 `velocity_y_out` |
+| 终端 → PLC | `vx_out` | 模拟 | -100..100 | 指针 X（水平） |
+| 终端 → PLC | `vy_out` | 模拟 | -100..100 | 指针 Y（垂直） |
 | 终端 → PLC | `mode_out` | 开关 | 0/1 | 0=手动透传，1=自动接管 |
 | 终端 → PLC | `estop_out` | 开关 | 0/1 | 故障/急停 |
 | PLC → 终端 | `depth_in` | 模拟 | 深度 | 当前深度（可接 `current_position_y`） |
@@ -121,16 +120,18 @@
 | 终端 ← 定位器 | `position_x/y` | 模拟 | 世界坐标 | 定位器 |
 | 终端 ← 声纳 | `sonar_*` | — | — | 最近目标/距离/角度（可选） |
 
-**坐标系**：`vx_out` 与导航终端 `velocity_x_out` 同帧（导航终端的水平目标/油门，受 `FlippedX` 翻转），**不是世界速度向量**；`current_velocity_x/y` 才是世界速度。提供 `Frame = World | SubLocal` 配置。
-**端口映射**：每个终端物品可在编辑器里配置“vx/ballast 输出到 PLC 的哪个输入”；不硬编码 in1/in2。
+- **静止时 `vx_out = vy_out = 0`**；PLC 用自己算的中性值保持压载/姿态，不需要终端给 `ballast_out`。
+- `vy_out` 是**指针 Y**，由 PLC 程序映射到泵/垂直推进器；不是导航终端的 `velocity_y_out`（那是压载目标，静止时 ≈ -93.62）。
+- 向量模长 ≤100：`sqrt(vx²+vy²) ≤ 100`；斜向按比例缩放，或由 PLC 限幅。
+- 传输方式：直接信号线或 WiFi 都行，PLC 只认这两个输入。
 
-> **重要**：如果 PLC 的 `in2` 接的是导航终端 `velocity_y_out`，那它是**压载目标**，不能直接当 `vy` 做 `atan2` 矢量分配；请检查当前 `program.txt` 的 in1/in2 实际接线。需要 2D 垂直推力时，应由终端输出独立的 `vy_out`，或 PLC 从深度误差生成。
+> **核对**：如果你们现在的 `in2` 在静止时是 0、随垂直指针变化，那它就是指针 Y；如果静止时 ≈ -93.62，那还是 vanilla 的 `velocity_y_out`（压载目标），需要换信号源。
 
-> 为什么不让终端直接驱动引擎：`optimal4` 需要同时算 4 个 `set_force` 和 4 个 `position_in`；终端只发 2 个速度量，PLC 继续负责它擅长的部分，二者解耦。
+> 为什么不让终端直接驱动引擎：`optimal4` 需要同时算 4 个 `set_force` 和 4 个 `position_in`；终端只发 2 个指针量，PLC 继续负责它擅长的部分，二者解耦。
 
 ### 4.2 手动/自动切换
 
-1. **信号层**（推荐）：终端 `mode_out` 接 PLC 的某个输入；PLC 程序里 `if (mode == 0) { 用导航终端 vx/ballast } else { 用终端 vx/ballast（+ 可选 vy） }`。需要改 PLC 程序。
+1. **信号层**（推荐）：终端 `mode_out` 接 PLC 的某个输入；PLC 程序里 `if (mode == 0) { 用导航终端 } else { 用终端 vx/vy }`。两边的 vy 都应是**指针向量**的垂直分量；vanilla 导航终端的 `velocity_y_out` 是压载目标，不能直接当 vy。
 2. **继电器层**：导航终端和自动驾驶终端的输出各接一个继电器，PLC 输入前二选一；终端控制继电器。
 3. **物品层**：终端直接读写 PLC 的 `Program`/`D` 寄存器（不推荐，耦合太深）。
 
@@ -141,7 +142,7 @@ v1 采用 **方式 1 + 可选的 2**。
 ```text
 mbw(plcAddr, 10, vx)   // D10 = vx
 mbw(plcAddr, 11, vy)   // D11 = vy
-mbw(plcAddr, 12, ballast)
+// 中性/压载由 PLC 程序自己算，不再由终端发 ballast
 ```
 
 终端通过 `bus_out` 接 PLC 的 `bus_in`；PLC 程序里把 D10–D12 映射到推进/压载。**v1 默认走直接信号，总线作为可选。**
@@ -193,20 +194,17 @@ u = rate_limit(clamp(u, -100, 100), max_delta_per_tick)
 - 前馈：航点直线段梯形速度规划，转弯段降速；
 - 观测器：速度用物理体速度低通，深度用定位器。
 
-### 5.4 深度/压载
+### 5.4 深度/压载（PLC 主导）
 
 ```text
 e_h = h_target - h
-u_b = clamp(neutral + Kp_h·e_h + Kd_h·h_dot, -100, 100)
-neutral = (Steering.NeutralBallastLevel*100 - 50)*2
+vy = clamp(Kp_h·e_h + Kd_h·h_dot, -100, 100)   // 终端只输出这个
 ```
 
-- 泵 `set_targetlevel` 是 -100..100 对应 0..100% 水位；PLC 程序负责映射；
-- 默认映射：`ballast_out = u_b`，PLC 用 `in3`/D3 接收后直接写泵 `set_targetlevel`（端口可配）；
-- 例：中性压载 3.19% → `neutral = -93.62`；目标 25.36% → `-49.28`；
-- 死区/回差：±2% 水位，避免泵频繁启停；
-- 深度保持优先压载，垂直推进器做快速修正（如果 PLC 支持）；
-- 断电/低电：`u_b` 回中立，速度归零。
+- 终端只输出 `vy`（垂直指针）；**中性值/压载映射由 PLC 程序负责**（中性压载、泵 `set_targetlevel`、垂直推进器都归 PLC）。
+- `vy = 0` 时交给 PLC 的中性逻辑保持；`vy ≠ 0` 时 PLC 决定是加/减压载还是推垂直推进器。
+- 死区/回差建议在 PLC 里做（它知道泵的特性）；终端只做限幅。
+- 断电/低电：`vy` 归 0，PLC 回中性。
 
 ### 5.5 校准流程（黑盒）
 
@@ -257,6 +255,8 @@ neutral = (Steering.NeutralBallastLevel*100 - 50)*2
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
+> 线框图源文件：[docs/UI.svg](UI.svg)、[docs/UI.dwg](UI.dwg)。
+
 ### 6.2 布局
 
 | 区域 | 相对位置 | 内容 |
@@ -292,7 +292,7 @@ neutral = (Steering.NeutralBallastLevel*100 - 50)*2
 
 | 数据 | 路径 | 内容 |
 |---|---|---|
-| 设置 | `ModConfigs/PLCAutopilot/Settings.xml` | 端口映射、限速/限深、颜色、语言、校准开关 |
+| 设置 | `ModConfigs/PLCAutopilot/Settings.xml` | 端口映射（vx/vy/mode）、限速/限深、颜色、语言、校准开关 |
 | 校准 | `ModConfigs/PLCAutopilot/Calibration-<subName>.json` | `A/B/c/k_b`、时间戳、指纹（接线/程序哈希） |
 | 日志 | `ModData/PLCAutopilot/Logs/*.csv` | 时间、模式、v、h、u、告警 |
 | 航点 | 复用 `WaypointMapComponent` 或终端自己的列表 | v1 先简单直线 |
@@ -365,7 +365,7 @@ Content/
 
 | 阶段 | 内容 | 验收 |
 |---|---|---|
-| M0 | 信号契约 + 手动/自动切换 + 简单 P 控制 | 终端能把 vx/ballast（+ 可选 vy）发给 PLC，手动/自动可切 |
+| M0 | 信号契约 + 手动/自动切换 + 简单 P 控制 | 终端能把 vx/vy（指针向量）发给 PLC，手动/自动可切 |
 | M1 | 速度/深度 PI + 限幅/安全 | 空水域定深/定速不振荡 |
 | M2 | UI 线框图 + 声纳 + 遥测 | 终端可看/可点，布局接近线框图 |
 | M3 | RLS 辨识 + 校准流程 + 持久化 | 换船/改程序后能重校，残差达标 |
@@ -394,8 +394,8 @@ Content/
 ## 13. 开放问题
 
 1. `vx` 用世界坐标还是船体局部？当前 PLC 程序按哪个坐标系写的？（`velocity_x_out` 是 `TargetVelocity.X`，是导航终端的水平目标/油门，不是世界速度向量；`current_velocity_x` 才是世界速度。需要确认 `program.txt` 期望的帧。）
-2. PLC 的 `in2` 实际接的是什么？如果是导航终端 `velocity_y_out`（压载目标），`optimal4` 把它当 `vy` 会不对；需要确认接线或改成独立 `vy_out`。
-3. 压载：终端直接发 `set_targetlevel`，还是只发 `ballast_out` 让 PLC 映射？（v1 倾向后者，默认 `in3`）
+2. **指针向量从哪里来？** vanilla 导航终端的 `velocity_y_out` 是压载目标（静止 ≈ -93.62），不是指针 Y；如果是自定义终端/路径导航2代/用 WiFi/状态监控转出来的信号，需要确认来源和静止值（0 还是 -93.62）。
+3. 手动/自动切换：PLC 用 `mode` 输入（信号层）还是继电器切换？v1 倾向信号层。
 4. 校准的安全区域/深度/速度阈值，是否要船长确认？
 5. 多人：失联时“继续跑”还是“Standby”？
 6. 是否需要兼容 Enhanced Autopilot 的 `velocity_x_out/y_out` 语义（便于替换）？
