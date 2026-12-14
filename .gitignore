@@ -6,6 +6,9 @@ Windows/net8.0/
 dist/**/Windows/
 dist/_build/
 
+# 内部文档（不随公开仓库发布）
+docs/internal/
+
 # 本地/调试产物
 aim_debug.txt
 optimal4.txt

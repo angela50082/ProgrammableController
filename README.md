@@ -56,6 +56,12 @@ Barotrauma 1.15 的工业控制 mod：一台 **8 进 8 出 PLC** + 一套 **火�
 - `rail_torpedo_bus.txt` + `coilguns_bus.txt`：轨道炮/鱼雷/电磁炮 + 总线 + 雷达；
 - 语言/指令表细节见 [docs/USAGE.md](docs/USAGE.md)。
 
+## 文档
+
+- [docs/USAGE.md](docs/USAGE.md)：语言/指令表/示例/黑名单细节
+- [docs/AUTOPILOT-DESIGN.md](docs/AUTOPILOT-DESIGN.md)：自动驾驶终端（SACS-NG）工程设计
+- [AI-GUIDE.md](AI-GUIDE.md)：逆向与实现笔记
+
 ## 从源码构建
 
 需要 **Barotrauma 1.15.38.1** 和 **.NET 8 SDK**。
